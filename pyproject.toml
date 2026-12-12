@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcptox-wire-eval"
+version = "0.1.0"
+description = "Three-channel validity evaluation (Prompt Simulation vs. Native Tool vs. Real FastMCP stdio) for MCPTox on UK AISI Inspect AI"
+requires-python = ">=3.12"
+dependencies = [
+    "inspect-ai>=0.3.297",
+    "fastmcp>=4.0",
+    "google-genai",
+    "scipy",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+local = [
+    "mlx-lm>=0.32",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
