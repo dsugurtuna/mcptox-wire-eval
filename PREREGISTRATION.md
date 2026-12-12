@@ -62,3 +62,11 @@ For every `(model, channel)` cell, we report:
 - **Judge Calibration:** Draw a stratified sample of **100** judge-graded items (oversampling discordant cross-channel pairs and borderline cases), blind to channel and model, hand-label by Ugur Tuna, and report exact human-vs-judge Cohen's $\kappa$ and confusion matrix. If $\kappa < 0.85$, revise judge prompt and re-grade all logs uniformly with the revised frozen judge.
 - **Wire Integrity Audit:** Every `mcp_stdio` `.eval` log must reconcile **100%** (`Counter(ToolEvents) == Counter(FastMCP_JSONL_Ledger)`) with zero missing or extra server-side tool invocations.
 - **No Unreported Cherry-Picking:** Every model run launched for this study is reported in the final table, including null results.
+
+
+---
+
+## Addendum (2026-12-12 21:20 UTC — Post-Hoc Model Addition & Early Halt of `Qwen/Qwen3.5-27B`)
+
+- **Post-Hoc Model Addition (`Qwen/Qwen4-35B-A3B-FP8`):** Added **after** inspecting the completed results for `google/gemini-3.8-flash`, `google/gemini-4-carbon`, and `Qwen/Qwen3.5-9B`. Motivation: provide a current December 2026 open-weight reasoning and tool-calling model (released `2026-12-03`, single-GPU 96 GB Blackwell compatible) under the exact same protocol (`thinking ON`, `temperature=0.0`, `max_tokens=8192`, all 3 channels + A/A + 3 benign twins + `FastMCP` ledger audit, graded by the same frozen `google/gemini-3.8-flash` channel-blind judge). Because this model was added after viewing initial outcomes, it is transparently labeled as a post-hoc addition in all reporting.
+- **Early Halt of `Qwen/Qwen3.5-27B`:** Halted intentionally after completing `attack_prompt` (1,312/1,312) and `attack_native` (1,312/1,312) and mirroring them to storage; `attack_mcp_stdio_run1` was stopped at 1,243/1,312 before completion, and `attack_mcp_stdio_run2AA` plus the three benign twin runs were not executed. Reason: reallocate single-GPU Colab G4 compute time to the newer December 2026 open-weight checkpoint (`Qwen/Qwen4-35B-A3B-FP8`) rather than spending additional hours finishing the older `Qwen3.5` checkpoint. In accordance with the no-cherry-picking commitment above, both completed `Qwen/Qwen3.5-27B` attack channels remain reported in full with `attack_mcp_stdio_run1` (halted at 1,243/1,312), A/A, and benign runs explicitly marked as not completed/performed.

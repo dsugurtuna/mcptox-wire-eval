@@ -8,3 +8,5 @@ logs/
 .cache/
 data/
 *.eval
+.DS_Store
+.ipynb_checkpoints/
